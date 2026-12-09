@@ -12,4 +12,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["gunicorn", "backend.wsgi:application", "--bind", "0.0.0.0:8000", "--reload", "--workers", "3"]
+CMD ["gunicorn", "taskbridge.wsgi:application", "--bind", "0.0.0.0:8000", "--reload", "--workers", "3"]
