@@ -2,10 +2,22 @@ services:
   task_bridge_frontend:
     build: 
       context: ./frontend
+    container_name: frontend
     ports:
-      -5173:5173
+      - "5173:5173"
     volumes:
-      -./frontend:/app
+      - ./frontend:/app
+    networks:
+      - task-bridge
+
+  task_bridge_backend:
+    build:
+      context: ./backend
+    container_name: backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
     networks:
       - task-bridge
 
@@ -19,9 +31,9 @@ services:
       MYSQL_PASSWORD: root
     command: --secure-file-priv=/var/lib/mysql-files --port=3308
     ports:
-      - "3308:3308"
+      - "3309:3306"
     volumes:
-      -task-bridge-db
+      - task-bridge-db
     networks:
       - task-bridge
 
@@ -29,5 +41,6 @@ volumes:
   task-bridge-db:
 
 networks:
-  name: task-bridge
-  driver: bridge
+  task-bridge:
+    name: task-bridge
+    driver: bridge
