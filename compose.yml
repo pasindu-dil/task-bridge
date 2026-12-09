@@ -33,7 +33,7 @@ services:
     ports:
       - "3309:3306"
     volumes:
-      - task-bridge-db
+      - task-bridge-db:/var/lib/mysql
     networks:
       - task-bridge
 
