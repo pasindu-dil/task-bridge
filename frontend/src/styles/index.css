@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * TaskBridge design tokens.
+ * Values come from the original landing page design; every screen uses
+ * these tokens through Tailwind utilities.
+ * `static` makes Tailwind always emit these as CSS variables, so plain CSS
+ * can use them too, e.g. var(--color-brand-500).
+ *
+ * Utility examples: bg-brand-500, text-ink, text-muted, border-line,
+ * bg-surface-muted, bg-navy, text-star, bg-tint-sky, font-sans.
+ */
+@theme static {
+  --font-sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Brand green: primary actions, highlights, success */
+  --color-brand-50: #effaf5;
+  --color-brand-100: #e8f7ef;
+  --color-brand-200: #dff1e8;
+  --color-brand-300: #bfead4;
+  --color-brand-400: #93cfb5;
+  --color-brand-500: #18a66a; /* primary */
+  --color-brand-600: #118456; /* hover, text on light green */
+  --color-brand-light: #72d8ac; /* accent text on navy */
+  --color-brand-soft: #68cba2; /* secondary brand mark, charts */
+
+  /* Text */
+  --color-ink: #17233d; /* headings, body text */
+  --color-muted: #69748a; /* secondary text */
+  --color-subtle: #7d8795; /* captions, descriptions */
+  --color-faint: #929baa; /* small labels, meta */
+  --color-placeholder: #9da6b2;
+  --color-nav: #4e5970;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7faf8; /* alternate section background */
+  --color-surface-sunken: #f3f6f7; /* icon buttons, chips */
+  --color-navy: #172943; /* dark feature panels */
+  --color-on-navy-muted: #bdc9d7;
+
+  /* Borders */
+  --color-line: #e8edf2; /* default divider/card border */
+  --color-line-strong: #dde4e8; /* inputs, panels */
+
+  /* Feedback */
+  --color-star: #f3b84b;
+  --color-rating: #e2a93f;
+
+  /* Status colors (badges, alerts, job lifecycle) */
+  --color-info-50: #e8f1fd;
+  --color-info-500: #2f6fd0;
+  --color-info-600: #2459ab;
+  --color-warning-50: #fff6e0;
+  --color-warning-500: #e0a020;
+  --color-warning-600: #a86a0c;
+  --color-danger-50: #fdeeee;
+  --color-danger-500: #d64545;
+  --color-danger-600: #b23131;
+  --color-violet-50: #f3edff;
+  --color-violet-600: #6d45c9;
+
+  /* Category tints */
+  --color-tint-mint: #dff4ed;
+  --color-tint-sky: #dcecff;
+  --color-tint-sun: #fff0c9;
+  --color-tint-leaf: #e4f1d6;
+  --color-tint-lilac: #eee2ff;
+
+  /* Shadows */
+  --shadow-brand: 0 8px 18px rgb(24 166 106 / 0.16);
+  --shadow-panel: 0 18px 50px rgb(41 65 83 / 0.12);
+  --shadow-card: 0 18px 40px rgb(31 57 49 / 0.1);
+  --shadow-modal: 0 28px 80px rgb(18 35 48 / 0.24);
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font-family: inherit; }
+
+@layer base {
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :where(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid rgb(24 166 106 / 0.18); /* brand-500 at 18% */
+    outline-offset: 3px;
+  }
+}
