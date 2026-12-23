@@ -1,5 +1,5 @@
 services:
-  task_bridge_frontend:
+  task-bridge-frontend:
     build: 
       context: ./frontend
     container_name: frontend
@@ -10,7 +10,7 @@ services:
     networks:
       - task-bridge
 
-  task_bridge_backend:
+  task-bridge-backend:
     build:
       context: ./backend
     container_name: backend
