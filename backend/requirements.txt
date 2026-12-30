@@ -7,3 +7,4 @@ typing_extensions
 python-dotenv
 djangorestframework
 djangorestframework-simplejwt
+drf-spectacular

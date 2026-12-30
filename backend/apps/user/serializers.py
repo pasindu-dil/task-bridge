@@ -16,11 +16,16 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("id", "email", "user_name", "full_name", "phone")
-        read_only_fields = ("id")
+        read_only_fields = ["id"]
         extra_kwargs = {"password": {"write_only": True}}
 
-class LoginSerializer(serializers.ModelSerializer):
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
     def validate(self, attrs):
-        data = super().validate(attrs)
-        data["user"] = UserSerializer(self.user).data
-        return data
+        user = authenticate(request=self.context.get("request"), **attrs)
+        if user is None:
+            raise serializers.ValidationError("Invalid credentials.")
+        attrs["user"] = user
+        return attrs
