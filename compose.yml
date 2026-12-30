@@ -1,5 +1,5 @@
 services:
-  task_bridge_frontend:
+  task-bridge-frontend:
     build: 
       context: ./frontend
     container_name: frontend
@@ -10,10 +10,11 @@ services:
     networks:
       - task-bridge
 
-  task_bridge_backend:
+  task-bridge-backend:
     build:
       context: ./backend
     container_name: backend
+    restart: always
     ports:
       - "8000:8000"
     volumes:
@@ -29,7 +30,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: task_bridge
       MYSQL_PASSWORD: root
-    command: --secure-file-priv=/var/lib/mysql-files --port=3308
+    command: --secure-file-priv=/var/lib/mysql-files
     ports:
       - "3309:3306"
     volumes:
